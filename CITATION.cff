@@ -1,0 +1,25 @@
+﻿cff-version: 1.2.0
+title: "Sensitivity-screened inference routing reduces grid delivery pressure on AI adoption in Europe"
+message: "If you use this repository, please cite the associated paper and archived data record."
+type: software
+authors:
+  - family-names: Wu
+    given-names: Shutan
+  - family-names: He
+    given-names: Gang
+  - family-names: Yan
+    given-names: Hanqi
+  - family-names: Cao
+    given-names: Xiangkun Elvis
+  - family-names: Wang
+    given-names: Qi
+  - family-names: Tang
+    given-names: Yi
+  - family-names: He
+    given-names: Wei
+repository-code: "https://github.com/wstseu/Data-sensitive-routing-of-AI-inference"
+url: "https://github.com/wstseu/Data-sensitive-routing-of-AI-inference"
+license: MIT
+version: "1.0.0"
+date-released: "2026-07-31"
+

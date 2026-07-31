@@ -1,0 +1,5 @@
+﻿Data licence
+
+Processed data, figure source data and table source data in this archive are released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), unless a file explicitly states otherwise. Reused third-party public datasets remain subject to their original licences and terms of use.
+
+Licence text: https://creativecommons.org/licenses/by/4.0/
