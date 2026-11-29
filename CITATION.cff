@@ -1,7 +1,8 @@
 ﻿cff-version: 1.2.0
 title: "Sensitivity-screened inference routing reduces grid delivery pressure on AI adoption in Europe"
-message: "If you use this repository, please cite the associated paper and archived data record."
+message: "If you use this repository, please cite the associated paper."
 type: software
+version: "2026.11.27"
 authors:
   - family-names: Wu
     given-names: Shutan
@@ -20,6 +21,4 @@ authors:
 repository-code: "https://github.com/wstseu/Data-sensitive-routing-of-AI-inference"
 url: "https://github.com/wstseu/Data-sensitive-routing-of-AI-inference"
 license: MIT
-version: "1.0.0"
-date-released: "2026-07-31"
 

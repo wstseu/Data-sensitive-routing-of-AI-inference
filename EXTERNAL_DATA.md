@@ -1,16 +1,22 @@
-﻿# External data and model sources
+# External inputs and attribution
 
-This package includes the processed inputs used by the manuscript. The full third-party source datasets remain available from their original providers:
+Dates, scientific source identifiers, units and parameter definitions identify the evidence actually used. They are not refreshed to imply a new observation. Public source files remain under their own terms.
 
-- Eurostat enterprise AI adoption: https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table
-- Eurostat gross value added: https://ec.europa.eu/eurostat/databrowser/view/nama_10_a10/default/table
-- European Commission AI Continent Action Plan: https://digital-strategy.ec.europa.eu/en/ai-continent-action-plan
-- European grids documentation: https://energy.ec.europa.eu/topics/infrastructure/european-grids_en
-- National Energy and Climate Plans: https://energy.ec.europa.eu/strategy/energy-union/national-energy-and-climate-plans_en
-- ENTSO-E TYNDP 2024: https://www.entsoe.eu/outlooks/tyndp/2024/
-- IEA Energy and AI: https://www.iea.org/reports/energy-and-ai
-- U.S. EIA hourly load API: https://api.eia.gov/v2/electricity/rto/region-data/data/
-- China hourly provincial load record: https://zenodo.org/records/8322210
-- PyPSA-Eur model repository and archive: https://github.com/PyPSA/pypsa-eur and https://doi.org/10.5281/zenodo.3520874
+| Input | Source and exact identity | Treatment |
+|---|---|---|
+| Azure Code trace | Microsoft, [AzurePublicDataset, dataset-llm-2024 release](https://github.com/Azure/AzurePublicDataset/releases/tag/dataset-llm-2024), `AzureLLMInferenceTrace_code_1week.csv` | Complete 691,989,454-byte CSV; 16,803,695 requests. Lossless gzip byte chunks with SHA-256 and reconstruction entry. CC BY 4.0; licence retained in `licenses/AzurePublicDataset.txt`. |
+| Azure conversation trace | Same release, `AzureLLMInferenceTrace_conv_1week.csv` | Only 37,775 complete requests from a chronological byte prefix are supplied. This is not the full release or a random sample. The original complete rows are retained; processing computes length summaries, not prompt content or power. |
+| API task aggregates | Anthropic [EconomicIndex](https://huggingface.co/datasets/Anthropic/EconomicIndex/tree/20d4fc3), `release_2025_09_15/data/intermediate/aei_raw_1p_api_2025-08-04_to_2025-08-11.csv` | Supplied CSV at commit `20d4fc3`, global first-party API aggregates. Dataset card declares MIT. Function mapping preserves separate task/request taxonomies and relative token indices; it does not identify European inference demand or physical hosting. |
+| Paired energy configurations | [ML.ENERGY leaderboard](https://github.com/ml-energy/leaderboard/tree/2bdd0070186956688e1f842dc28077980fe64013), `public/data/tasks/lm-arena-chat.json` and `gpqa.json` | Numerical source records, upstream tree hashes and commit identity retained. GPU energy is not whole-node/facility energy. Upstream terms apply; this package does not assign an author-owned licence to third-party records. |
+| Enterprise indicators | [Eurostat dissemination API](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/), `isoc_cicce_use` and `isoc_eb_ai`, 2025, GE10, PC_ENT | Supplied JSON-stat responses and offline extraction. Flags and percentage denominators are retained. Cloud use is not a measure of spare compute or cross-border AI flows. |
+| Country statistics, provider quotes, delivery envelopes, temporal context | `model/reference/tables/source_registry.csv`, `tables/marked/SI_tableS06_source_registry.tex`, and the manuscript/SI bibliography | Supplied processed inputs. Recorded source dates identify the original evidence; provider-family and resource-budget assumptions are separately described in parameter files and SI. |
+| Country boundaries | Eurostat GISCO, 2024, EPSG:4326, 1:3 million | Supplied GeoJSON clipped only during plotting; geographical attribution remains Eurostat/GISCO. |
+| Joint privacy/utility bounds | [DB-Bio primary article](https://aclanthology.org/2026.findings-acl.401.pdf) | Published rounded marginal pass rates and recomputed Frechet bounds. These are not reconstructed joint observations or a national qualification calibration. |
+| Engineering mechanisms | `support_data/external_evidence/Engineering_Evidence_Status.csv` and `Independent_Mechanism_Evidence.csv` | Source URLs, scope, reported claims and limits retained. Operating mechanisms and prospective statements are distinguished from measured project-completion savings. |
+| Physical responses | `model/reference/data/source_tables/local_response_curves.csv` | Supplied response bank; exact identity and coordinates are recorded in `metadata/response_bank.json`. Original bank-generating solved networks are not included. Separate operating-network context is provided as described below. |
 
-Large solved PyPSA-Eur network files are not redistributed here. The repository contains the reduced country-level response tables and diagnostics needed to reproduce the manuscript figures and tables. Users who want to rerun the full power-system solve can replace the processed response tables with newly solved PyPSA-Eur outputs through code/compute_component_requirements.py.
+The full Azure trace is stored in 32 MiB uncompressed byte chunks (the last is shorter); chunks may end within a CSV row and must be concatenated by `code/restore_trace.py`, not read as independent CSV datasets. Their combined uncompressed hash is recorded in `parts.json`. The restored 660 MB CSV is ignored by Git; the compressed source chunks are the distributable input.
+
+## Operating-network context
+
+`model/operating_context/` contains the retained input workbook, input network and saved dispatch network. `metadata/model_assets.json` identifies the exact compressed and uncompressed files; `metadata/operating_networks.json` records attributes read from the files. These are distinct from the unavailable generating runs of the response bank. Original third-party input terms remain applicable; the upstream PyPSA-Eur software DOI is not a dataset identifier for these files. Workbook source-sheet labels and NetCDF export metadata are preserved rather than rewritten as inferred provenance.
